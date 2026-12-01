@@ -10,15 +10,16 @@
     --surface-2:     #EFEDE6;
     --fg:            #111111;
     --fg-muted:      #5A5A5A;
-    --fg-subtle:     #8A8A8A;
+    --fg-subtle:     #6B6B6B;
     --border:        #E2DFD7;
     --border-strong: #C9C4B7;
-    --accent:        #B5482F;
-    --accent-hover:  #8E3722;
-    --accent-soft:   rgba(181, 72, 47, 0.08);
+    --accent:        #166534;
+    --accent-hover:  #104D27;
+    --accent-soft:   rgba(22, 101, 52, 0.08);
 
-    --font-display: 'Fraunces', 'Times New Roman', serif;
-    --font-body:    'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-display:   'Fraunces', 'Times New Roman', serif;
+    --font-ethiopic:  'Noto Serif Ethiopic', 'Fraunces', serif;
+    --font-body:      'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
     --container: 1100px;
     --gutter: 1.5rem;
@@ -39,12 +40,12 @@
     --surface-2:     #1C1C1A;
     --fg:            #F2F0EA;
     --fg-muted:      #A8A8A2;
-    --fg-subtle:     #6E6E68;
+    --fg-subtle:     #8A8A82;
     --border:        #262626;
     --border-strong: #3A3A3A;
-    --accent:        #D9785C;
-    --accent-hover:  #E8967D;
-    --accent-soft:   rgba(217, 120, 92, 0.12);
+    --accent:        #65A985;
+    --accent-hover:  #86BFA3;
+    --accent-soft:   rgba(101, 169, 133, 0.12);
 }
 
 /* Smooth color transitions on theme toggle */
@@ -92,7 +93,35 @@ img { max-width: 100%; height: auto; display: block; }
 
 a { color: inherit; text-decoration: none; }
 
-::selection { background: var(--accent); color: var(--bg); }
+::selection { background: var(--accent); color: #FFFFFF; }
+
+[data-theme="dark"] ::selection { color: #0E0E0E; }
+
+/* Visually hidden (for accessible labels) */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Keyboard focus */
+:where(a, button, .btn, .theme-toggle, .hamburger, .social-link, .nav-link, .folder, .project-link):focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* Amharic / Ethiopic script */
+:lang(am), .lang-am {
+    font-family: var(--font-ethiopic);
+    font-weight: 400;
+}
 
 .container {
     max-width: var(--container);
@@ -197,8 +226,8 @@ p { color: var(--fg-muted); }
     background: transparent;
     border: 1px solid var(--border);
     border-radius: 999px;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -222,11 +251,15 @@ p { color: var(--fg-muted); }
 .hamburger {
     display: none;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
     background: transparent;
     border: 0;
     gap: 4px;
-    padding: 6px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
 }
 
 .bar {
@@ -1012,8 +1045,8 @@ section { padding: var(--section-pad) 0; }
 }
 
 .social-link {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     background: transparent;
     border: 1px solid var(--border-strong);
     border-radius: 999px;
@@ -1183,7 +1216,10 @@ section { padding: var(--section-pad) 0; }
         text-align: center;
     }
 
-    .hero-image { justify-content: center; }
+    .hero-image {
+        justify-content: center;
+        margin-top: 1.25rem;
+    }
     .profile-image { max-width: 280px; }
 
     .hero-buttons { justify-content: center; }

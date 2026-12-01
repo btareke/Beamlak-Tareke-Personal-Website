@@ -14,7 +14,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+Ethiopic:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
@@ -58,7 +58,7 @@
         <div class="hero-container">
             <div class="hero-content">
                 <h1 class="hero-title">
-                    ሰላም | Hello 👋🏽
+                    <span lang="am">ሰላም</span> | Hello 👋🏽
                     <br> I'm <span class="highlight">Beamlak</span> and welcome to my site.
                 </h1>
                 <p class="hero-subtitle">
@@ -98,8 +98,8 @@
                         My journey has taken me from Ethiopia to Mozambique to Canada, exposing me to different cultures, perspectives,
                         and ways of thinking. That global experience shapes how I build thoughtfully, creatively, and with people in mind.
                     </p>
-                    <p> I’m passionateate about work with the intersection of technology, creativity, and purpose. Whether it’s coding,content 
-                        creation, or community focused projects, I care about building things that feel intentional and make a real impact
+                    <p> I’m passionate about work at the intersection of technology, creativity, and purpose. Whether it’s coding, content
+                        creation, or community-focused projects, I care about building things that feel intentional and make a real impact.
                     </p>
                     <div class="skills">
                         <h4>Skills & Technologies</h4>
@@ -118,7 +118,7 @@
                 </div>
                 <div class="journey-animation-container">
                     <div class="journey-map">
-                        <svg class="journey-svg" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+                        <svg class="journey-svg" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Journey map: from Ethiopia to Mozambique to Canada">
                             <!-- Beautiful swirl path from Ethiopia → Mozambique → Canada -->
                             <path id="journey-path" class="journey-path" 
                                   d="M 150 400 Q 180 350 220 380 Q 280 420 320 360 Q 360 300 400 250 Q 480 180 550 150 Q 620 120 680 100" 
@@ -240,39 +240,35 @@
                         </div>
                     </div>
                     <div class="social-links">
-
-                        <!-- LinkedIn -->
-                        <a href="https://www.linkedin.com/in/beamlaktareke/" class="social-link">
-                            <i class="fab fa-linkedin"></i>
+                        <a href="https://www.linkedin.com/in/beamlaktareke/" class="social-link" aria-label="LinkedIn" rel="noopener">
+                            <i class="fab fa-linkedin" aria-hidden="true"></i>
                         </a>
-                        <!-- Instagram -->
-                        <a href="https://www.instagram.com/beamlak_tareke" class="social-link">
-                            <i class="fab fa-instagram"></i>
+                        <a href="https://www.instagram.com/beamlak_tareke" class="social-link" aria-label="Instagram" rel="noopener">
+                            <i class="fab fa-instagram" aria-hidden="true"></i>
                         </a>
-                        <!-- Twitter -->
-                        <a href="https://x.com/beamlak_tareke" class="social-link">
-                            <i class="fab fa-twitter"></i>
-                         </a>
-
-                        <!-- GitHub -->
-                        <a href="https://github.com/btareke" class="social-link">
-                            <i class="fab fa-github"></i>
+                        <a href="https://x.com/beamlak_tareke" class="social-link" aria-label="X (Twitter)" rel="noopener">
+                            <i class="fab fa-twitter" aria-hidden="true"></i>
                         </a>
-
-
+                        <a href="https://github.com/btareke" class="social-link" aria-label="GitHub" rel="noopener">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                        </a>
                     </div>
                 </div>
                 <form class="contact-form">
                     <div class="form-group">
-                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                        <label for="name" class="visually-hidden">Your name</label>
+                        <input type="text" id="name" name="name" placeholder="Your Name" autocomplete="name" required>
                     </div>
                     <div class="form-group">
-                        <input type="email" id="email" name="email" placeholder="Your Email" required>
+                        <label for="email" class="visually-hidden">Your email</label>
+                        <input type="email" id="email" name="email" placeholder="Your Email" autocomplete="email" required>
                     </div>
                     <div class="form-group">
+                        <label for="subject" class="visually-hidden">Subject</label>
                         <input type="text" id="subject" name="subject" placeholder="Subject" required>
                     </div>
                     <div class="form-group">
+                        <label for="message" class="visually-hidden">Your message</label>
                         <textarea id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
                     </div>
                     <button type="submit" class="btn btn-primary">Send Message</button>
