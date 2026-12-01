@@ -158,43 +158,5 @@ document.querySelectorAll('.folder').forEach(folder => {
     });
 });
 
-// ===== Journey Map =====
-document.addEventListener('DOMContentLoaded', function() {
-    const journeyPath = document.querySelector('.journey-path');
-    const journeyMap = document.querySelector('.journey-map');
-    const countryMarkers = document.querySelectorAll('.country-marker');
-
-    if (!journeyPath || !journeyMap) return;
-
-    const startAnimations = () => {
-        journeyPath.style.animation = 'none';
-        countryMarkers.forEach(m => { m.style.animation = 'none'; });
-        void journeyPath.offsetWidth;
-        setTimeout(() => {
-            journeyPath.style.animation = 'drawPath 5s ease-out forwards';
-            countryMarkers.forEach((m, i) => {
-                m.style.animation = `fadeInMarker 800ms ease ${i * 600}ms forwards`;
-            });
-        }, 10);
-    };
-
-    const rect = journeyMap.getBoundingClientRect();
-    const visible = rect.top < window.innerHeight && rect.bottom > 0;
-
-    if (visible) {
-        startAnimations();
-    } else {
-        const obs = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    startAnimations();
-                    obs.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.3 });
-        obs.observe(journeyMap);
-    }
-});
-
 // ===== Console message =====
 console.log('%cThanks for stopping by.', 'color: #B5482F; font-family: serif; font-size: 14px;');
