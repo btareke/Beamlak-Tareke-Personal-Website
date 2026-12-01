@@ -1252,11 +1252,12 @@ html[data-theme="dark"] .bt-journey {
 .bjr-traveler {
     position: absolute;
     left: 0; top: 0;
-    width: 20px;
-    height: 20px;
+    width: 16px;
+    height: 16px;
     pointer-events: none;
-    transform: translate(0, 0);
-    z-index: 1;
+    offset-path: path("M270 500 C340 455 400 565 480 545 C540 530 565 445 600 370 C650 290 800 230 930 210");
+    offset-rotate: 0deg;
+    offset-distance: 0%;
 }
 
 .bjr-dot, .bjr-halo {
@@ -1273,7 +1274,7 @@ html[data-theme="dark"] .bt-journey {
 .bt-journey.is-moving .bjr-traveler {
     transition:
         stroke-dashoffset var(--bjr-travel, 2300ms) cubic-bezier(.65,0,.35,1),
-        transform var(--bjr-travel, 2300ms) cubic-bezier(.65,0,.35,1),
+        offset-distance var(--bjr-travel, 2300ms) cubic-bezier(.65,0,.35,1),
         opacity .6s ease;
 }
 
