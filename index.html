@@ -118,58 +118,41 @@
                         </div>
                     </div>
                 </div>
-                <div class="journey-animation-container">
-                    <div class="journey-map">
-                        <svg class="journey-svg" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Journey map: from Ethiopia to Mozambique to Canada">
-                            <!-- Beautiful swirl path from Ethiopia → Mozambique → Canada -->
-                            <path id="journey-path" class="journey-path" 
-                                  d="M 150 400 Q 180 350 220 380 Q 280 420 320 360 Q 360 300 400 250 Q 480 180 550 150 Q 620 120 680 100" 
-                                  fill="none" stroke="#2563eb" stroke-width="4" 
-                                  stroke-dasharray="1400" stroke-dashoffset="1400"
-                                  stroke-linecap="round" opacity="0.8"/>
-                            
-                            <!-- Animated dot following the path -->
-                            <circle class="journey-dot" r="10" fill="#fbbf24">
-                                <animateMotion dur="7s" repeatCount="indefinite">
-                                    <mpath href="#journey-path"/>
-                                </animateMotion>
-                            </circle>
-                            
-                            <!-- Ethiopia emoji marker -->
-                            <g class="country-marker" data-country="ethiopia">
-                                <image href="Pictures/Eth-background.png" 
-                                       x="-30" y="290" 
-                                       width="400" height="200" 
-                                       class="country-background ethiopia-bg"
-                                       preserveAspectRatio="xMidYMid meet"/>
-                                <circle cx="150" cy="400" r="30" fill="rgba(245, 158, 11, 0.1)" class="marker-ring"/>
-                                <text x="140" y="415" text-anchor="middle" class="country-emoji" font-size="70">🇪🇹</text>
-                            </g>
-                            
-                            <!-- Mozambique emoji marker -->
-                            <g class="country-marker" data-country="mozambique">
-                                <image href="Pictures/Mozambique-background.png" 
-                                       x="200" y="165" 
-                                       width="400" height="200" 
-                                       class="country-background mozambique-bg"
-                                       preserveAspectRatio="xMidYMid meet"/>
-                                <circle cx="400" cy="250" r="30" fill="rgba(139, 92, 246, 0.1)" class="marker-ring"/>
-                                <text x="400" y="265" text-anchor="middle" class="country-emoji" font-size="70">🇲🇿</text>
-                            </g>
-                            
-                            <!-- Canada emoji marker -->
-                            <g class="country-marker" data-country="canada">
-                                <image href="Pictures/Canada-640x640.webp" 
-                                       x="480" y="10" 
-                                       width="400" height="200" 
-                                       class="country-background canada-bg"
-                                       preserveAspectRatio="xMidYMid meet"/>
-                                <circle cx="680" cy="100" r="30" fill="rgba(239, 68, 68, 0.1)" class="marker-ring"/>
-                                <text x="680" y="135" text-anchor="middle" class="country-emoji" font-size="70">🇨🇦</text>
-                            </g>
+                <section class="bt-journey" aria-label="My journey: Ethiopia, Mozambique, Canada">
+                    <div class="bjr-stage">
+                        <svg class="bjr-shape" data-id="et" aria-hidden="true" width="300" height="260" viewBox="0 0 300 260" style="left:138px;top:359px"><path pathLength="1" d="M45,205L41,201L34,181L21,170L18,164L13,161L4,159L0,155L4,146L8,145L19,145L22,143L21,125L22,119L26,111L25,103L31,96L35,99L38,96L39,88L42,77L45,74L52,62L56,59L62,58L64,47L68,39L70,26L80,26L85,22L91,29L98,14L110,23L116,22L121,19L124,22L131,21L144,23L155,29L167,42L175,49L179,55L188,63L175,81L176,94L179,95L191,92L199,93L193,101L197,110L204,116L210,126L213,127L221,134L279,154L280,154L300,154L269,185L259,195L239,217L221,216L211,218L200,224L196,229L181,232L178,235L165,236L155,229L137,238L130,246L112,243L102,242L78,227L61,226L55,219L55,208Z"/></svg>
+                        <svg class="bjr-shape" data-id="mz" aria-hidden="true" width="230" height="300" viewBox="0 0 230 300" style="left:486px;top:246px"><path pathLength="1" d="M42,215L44,214L60,196L62,184L66,180L71,169L67,160L68,154L66,149L70,147L71,140L70,130L71,121L69,114L70,111L58,106L53,106L49,102L41,99L27,98L26,92L23,80L31,77L49,71L75,63L82,73L94,70L97,73L98,86L93,96L95,102L108,114L108,119L111,118L111,113L109,108L112,101L119,99L121,78L120,74L110,61L103,54L98,51L97,39L95,31L100,20L105,20L117,20L119,17L124,19L126,21L132,22L138,19L147,22L155,18L156,15L161,14L166,17L171,13L180,12L192,6L200,0L203,3L202,11L199,15L201,27L201,36L202,38L200,44L202,44L202,53L203,65L205,66L203,72L206,71L207,77L203,82L202,89L194,98L192,102L189,104L189,106L179,113L176,116L160,121L145,130L139,134L139,137L129,149L125,150L117,156L112,162L105,167L102,168L101,178L106,186L108,197L110,201L112,216L114,210L114,220L116,226L112,242L115,242L113,249L109,256L99,261L86,266L77,269L68,277L64,284L69,289L71,285L69,300L56,300L55,289L55,284L53,283L54,277L54,254L51,243L46,236L46,232ZM100,27L100,27L100,27ZM101,29L101,29L101,29Z"/></svg>
+                        <svg class="bjr-shape" data-id="ca" aria-hidden="true" width="360" height="270" viewBox="0 0 360 270" style="left:755px;top:45px"><path pathLength="1" d="M39,151L36,144L37,128L37,119L34,119L31,120L29,118L28,111L25,106L64,60L66,63L68,70L72,69L77,72L85,71L86,73L80,73L81,74L90,74L92,81L96,78L94,82L96,83L98,81L102,83L107,89L111,92L112,92L115,96L110,98L114,101L120,102L123,101L126,105L127,110L129,110L128,104L128,102L132,102L134,100L126,100L128,98L133,97L137,103L139,103L143,106L146,106L149,107L151,106L150,103L154,102L155,105L157,103L156,108L158,110L157,107L162,101L160,99L160,96L156,93L155,90L156,84L159,79L163,84L165,92L164,94L169,95L167,96L169,99L170,103L171,98L172,96L175,99L176,105L178,109L180,106L181,98L180,91L187,91L186,92L190,94L191,97L188,99L193,104L193,107L186,114L183,112L180,113L182,116L180,120L178,121L173,117L175,121L181,121L179,128L173,130L173,132L168,132L172,134L172,137L168,139L162,148L160,157L161,163L166,164L169,174L168,176L174,174L181,175L187,180L194,181L197,183L206,183L209,191L210,196L223,206L226,197L220,186L217,183L223,178L225,171L223,163L220,160L214,157L216,147L212,143L212,138L209,134L211,132L219,132L221,129L225,130L231,134L237,133L239,140L242,146L246,145L250,147L253,139L252,134L252,130L268,140L268,143L273,143L276,149L280,148L282,153L283,150L288,150L293,149L291,154L288,158L289,162L292,152L301,151L308,158L306,164L302,169L300,178L290,184L277,192L276,198L271,204L270,212L267,221L261,228L256,238L254,239L249,250L240,253L241,258L235,263L230,265L225,270L222,269L224,257L220,246L209,240L207,238L190,231L186,233L179,232L176,234L170,230L163,230L160,228L102,217L44,204L39,194L39,191L34,188L35,185L31,182L34,175L32,177L34,171L34,165L31,166L30,162L32,158L39,154ZM121,70L124,68L127,71L126,73L129,72L130,70L132,73L132,78L134,78L134,70L134,68L138,71L139,81L139,84L146,91L146,93L143,92L140,93L140,96L143,95L143,98L141,99L136,98L133,94L130,96L121,97L117,96L117,92L111,88L111,84L117,84L123,86L119,82L111,80L110,78L117,76L113,75L111,73L113,69L117,66L122,65L123,66ZM178,1L181,0L180,3L182,0L185,1L186,1L187,4L186,7L185,9L184,12L186,9L187,10L186,15L185,22L183,23L184,25L181,26L180,26L183,28L181,29L184,30L182,32L184,33L184,35L181,37L181,41L178,42L183,43L183,45L180,49L178,47L173,50L171,48L171,49L166,49L166,47L168,45L170,44L168,41L169,40L172,42L171,36L168,38L169,34L170,33L173,33L170,28L168,27L168,23L171,23L173,26L174,26L171,23L177,17L175,18L175,16L173,20L170,21L164,20L165,19L163,18L164,15L161,15L164,12L167,12L165,11L167,9L173,12L169,9L169,7L169,6L172,6L170,5L172,4L175,6L172,3L176,2ZM289,223L285,221L281,213L274,213L272,219L273,225L270,233L256,238L260,233L261,229L265,223L269,218L272,208L281,197L286,194L290,198L288,202L283,204L288,205L291,203L291,208L296,211L307,210L308,207L314,208L305,220L300,230L296,226L300,216L299,213L294,220ZM176,84L179,83L180,79L177,78L178,76L176,72L177,69L181,65L183,65L187,71L185,74L187,76L188,73L191,72L190,71L193,69L196,69L199,72L200,74L205,73L208,75L209,79L210,75L214,76L212,80L215,77L219,80L217,82L221,82L220,84L220,87L225,87L226,90L228,87L233,90L235,89L235,92L238,89L241,90L241,98L239,99L241,103L238,103L234,100L229,97L228,103L233,106L235,106L241,109L244,113L244,118L240,117L231,116L243,121L243,124L234,124L232,123L227,123L218,117L214,117L210,121L206,121L205,118L206,114L210,114L215,111L212,108L214,99L209,93L206,93L204,91L201,94L202,89L197,87L196,85L192,83L194,87L193,88L189,88L187,90L178,90L177,88L174,89L172,88L170,85L175,84L169,82L169,76L169,72L172,67L173,66L177,66L174,73L177,79L179,81Z"/></svg>
+
+                        <svg class="bjr-route" aria-hidden="true" width="1200" height="720" viewBox="0 0 1200 720">
+                            <path class="bjr-route-base" d="M270 500 C340 455 400 565 480 545 C540 530 565 445 600 370 C650 290 800 230 930 210"/>
+                            <path class="bjr-route-line" pathLength="1" d="M270 500 C340 455 400 565 480 545 C540 530 565 445 600 370 C650 290 800 230 930 210"/>
                         </svg>
+
+                        <div class="bjr-traveler" aria-hidden="true"><span class="bjr-halo"></span><span class="bjr-dot"></span></div>
+
+                        <div class="bjr-stop" data-id="et" data-stage="0" style="left:230px;top:470px">
+                            <span class="bjr-ripple"></span>
+                            <button type="button" aria-label="Ethiopia, where it started"><span class="bjr-lift"><span class="bjr-flag" style="animation-delay:0s">🇪🇹</span></span></button>
+                            <span class="bjr-label"><b>01</b>Ethiopia</span>
+                        </div>
+                        <div class="bjr-stop" data-id="mz" data-stage="2" style="left:560px;top:340px">
+                            <span class="bjr-ripple"></span>
+                            <button type="button" aria-label="Mozambique, where I grew"><span class="bjr-lift"><span class="bjr-flag" style="animation-delay:-1.4s">🇲🇿</span></span></button>
+                            <span class="bjr-label"><b>02</b>Mozambique</span>
+                        </div>
+                        <div class="bjr-stop" data-id="ca" data-stage="4" style="left:890px;top:180px">
+                            <span class="bjr-ripple"></span>
+                            <button type="button" aria-label="Canada, where I'm building"><span class="bjr-lift"><span class="bjr-flag" style="animation-delay:-2.8s">🇨🇦</span></span></button>
+                            <span class="bjr-label"><b>03</b>Canada</span>
+                        </div>
+
+                        <button type="button" class="bjr-toggle" aria-label="Pause journey animation">
+                            <svg class="bjr-i-pause" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg>
+                            <svg class="bjr-i-play" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 3.2v9.6L12.5 8z"/></svg>
+                        </button>
                     </div>
-                </div>
+                </section>
             </div>
         </div>
     </section>
@@ -291,5 +274,95 @@
 
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="script.js"></script>
+
+    <!-- Journey component -->
+    <script>
+    (function () {
+      var SPEED = 1;
+      var MZ = 0.5417;
+      var STAGES = [
+        { p: 0,  at: 'et', ms: 1500 },
+        { p: MZ, at: null, ms: 2300, move: true },
+        { p: MZ, at: 'mz', ms: 1700 },
+        { p: 1,  at: null, ms: 2300, move: true },
+        { p: 1,  at: 'ca', ms: 3000 },
+        { p: 1,  at: null, ms: 800, fade: true }
+      ];
+
+      document.querySelectorAll('.bt-journey').forEach(function (root) {
+        var stage = root.querySelector('.bjr-stage');
+        var line = root.querySelector('.bjr-route-line');
+        var dot = root.querySelector('.bjr-traveler');
+        var stops = root.querySelectorAll('.bjr-stop');
+        var shapes = root.querySelectorAll('.bjr-shape');
+        var toggle = root.querySelector('.bjr-toggle');
+        var i = 0, timer = null, hovered = null, playing = true, visible = false;
+        root.style.setProperty('--bjr-travel', Math.round(2300 / SPEED) + 'ms');
+
+        function fit() { stage.style.transform = 'scale(' + root.clientWidth / 1200 + ')'; }
+        if ('ResizeObserver' in window) new ResizeObserver(fit).observe(root); else window.addEventListener('resize', fit);
+        fit();
+
+        function render() {
+          var s = STAGES[i];
+          var focus = hovered || s.at;
+          var visited = { et: true, mz: i >= 2, ca: i >= 4 };
+          line.style.strokeDashoffset = 1 - s.p;
+          dot.style.offsetDistance = (s.p * 100) + '%';
+          root.classList.toggle('is-fading', !!s.fade);
+          stops.forEach(function (el) {
+            var id = el.dataset.id;
+            el.classList.toggle('is-active', focus === id && !s.fade);
+            el.classList.toggle('is-visited', visited[id]);
+          });
+          shapes.forEach(function (el) { el.classList.toggle('is-on', focus === el.dataset.id && !s.fade); });
+        }
+
+        function schedule() {
+          clearTimeout(timer);
+          if (!playing || !visible) return;
+          timer = setTimeout(advance, STAGES[i].ms / SPEED);
+        }
+
+        function advance() {
+          if (hovered) { timer = setTimeout(advance, 400); return; }
+          if (i + 1 >= STAGES.length) {
+            root.classList.remove('is-moving');
+            i = 0; render();
+            void root.offsetWidth;
+            root.classList.add('is-moving');
+            schedule(); return;
+          }
+          i++; render(); schedule();
+        }
+
+        function jump(n) { i = n; render(); schedule(); }
+
+        stops.forEach(function (el) {
+          var btn = el.querySelector('button');
+          var id = el.dataset.id;
+          var on = function () { hovered = id; render(); };
+          var off = function () { hovered = null; render(); };
+          btn.addEventListener('mouseenter', on); btn.addEventListener('focus', on);
+          btn.addEventListener('mouseleave', off); btn.addEventListener('blur', off);
+          btn.addEventListener('click', function () { jump(+el.dataset.stage); });
+        });
+
+        toggle.addEventListener('click', function () {
+          playing = !playing;
+          root.classList.toggle('is-paused', !playing);
+          toggle.setAttribute('aria-label', playing ? 'Pause journey animation' : 'Play journey animation');
+          schedule();
+        });
+
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (es) { visible = es[0].isIntersecting; schedule(); }, { threshold: 0.25 }).observe(root);
+        } else { visible = true; }
+
+        render();
+        requestAnimationFrame(function () { root.classList.add('is-moving'); schedule(); });
+      });
+    })();
+    </script>
 </body>
 </html>

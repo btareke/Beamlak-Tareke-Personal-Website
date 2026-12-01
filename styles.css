@@ -513,96 +513,6 @@ section { padding: var(--section-pad) 0; }
     background: var(--surface);
 }
 
-/* Journey map (kept, cleaned up) */
-.journey-animation-container { display: flex; }
-
-.journey-map {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 1.5rem;
-    width: 100%;
-    overflow: hidden;
-}
-
-.journey-svg {
-    width: 100%;
-    height: auto;
-    max-height: 460px;
-    display: block;
-}
-
-.journey-path {
-    stroke: var(--fg-subtle);
-    stroke-width: 1.5;
-    stroke-dasharray: 1400;
-    stroke-dashoffset: 1400;
-    animation: drawPath 5s ease-out forwards;
-    filter: none;
-    opacity: 0.55;
-}
-
-@keyframes drawPath {
-    to { stroke-dashoffset: 0; }
-}
-
-.journey-dot {
-    fill: var(--accent);
-    filter: none;
-}
-
-.country-marker {
-    cursor: pointer;
-    opacity: 0;
-    animation: fadeInMarker 800ms ease forwards;
-}
-
-.country-marker:nth-of-type(2) { animation-delay: 600ms; }
-.country-marker:nth-of-type(3) { animation-delay: 1200ms; }
-.country-marker:nth-of-type(4) { animation-delay: 1800ms; }
-
-@keyframes fadeInMarker {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-}
-
-.marker-ring {
-    fill: var(--accent-soft);
-    animation: ringPulse 2.6s ease-in-out infinite;
-}
-
-@keyframes ringPulse {
-    0%, 100% { r: 22; opacity: 0.5; }
-    50%      { r: 32; opacity: 0.15; }
-}
-
-.country-emoji {
-    cursor: pointer;
-    pointer-events: none;
-    filter: none;
-}
-
-.country-marker:hover .marker-ring {
-    r: 38;
-    opacity: 0.3;
-    animation: none;
-}
-
-.country-background {
-    opacity: 0;
-    transition: opacity 400ms ease;
-    pointer-events: none;
-    filter: blur(2px);
-}
-
-.country-marker:hover .country-background {
-    opacity: 0.32;
-    filter: blur(1px);
-}
-
-[data-theme="dark"] .country-background { opacity: 0; }
-[data-theme="dark"] .country-marker:hover .country-background { opacity: 0.22; }
-
 /* ---------- Work / Folders ---------- */
 .work-folders {
     display: grid;
@@ -1251,4 +1161,247 @@ section { padding: var(--section-pad) 0; }
     .page-title { font-size: 2.25rem; }
     .container { padding: 0 1.25rem; }
     .nav-container { padding: 0 1.25rem; }
+}
+
+/* ========================================================================
+   Journey component (.bt-journey) — replaces the old .journey-map SVG
+   ======================================================================== */
+.bt-journey {
+    --bjr-accent: var(--accent);
+    --bjr-shape: #8C8C8C;
+    --bjr-bg: var(--surface-2);
+    --bjr-grid: rgba(0, 0, 0, .06);
+    --bjr-text: var(--fg);
+    --bjr-route: var(--fg-muted);
+    --bjr-dash: rgba(0, 0, 0, .14);
+    --bjr-ctrl: rgba(0, 0, 0, .16);
+    --bjr-radius: var(--radius-md);
+
+    position: relative;
+    width: 100%;
+    aspect-ratio: 5 / 3;
+    overflow: hidden;
+    border-radius: var(--bjr-radius);
+    border: 1px solid var(--border);
+    background-color: var(--bjr-bg);
+    background-image: radial-gradient(var(--bjr-grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+    font-family: var(--font-body);
+    color: var(--bjr-text);
+}
+
+[data-theme="dark"] .bt-journey {
+    --bjr-grid: rgba(255, 255, 255, .06);
+    --bjr-dash: rgba(255, 255, 255, .14);
+    --bjr-ctrl: rgba(255, 255, 255, .14);
+    --bjr-shape: #8C8C8C;
+}
+
+.bjr-stage {
+    position: absolute;
+    left: 0; top: 0;
+    width: 1200px;
+    height: 720px;
+    transform-origin: 0 0;
+}
+
+.bjr-stage * { box-sizing: border-box; }
+
+.bjr-shape {
+    position: absolute;
+    overflow: visible;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(.92);
+    filter: blur(6px);
+    transform-origin: 50% 50%;
+    transition: opacity .7s ease, transform 1.1s cubic-bezier(.2,.8,.2,1), filter .7s ease;
+}
+
+.bjr-shape path {
+    fill: var(--bjr-shape);
+    fill-opacity: 0;
+    stroke: var(--bjr-shape);
+    stroke-opacity: .6;
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1), fill-opacity .8s ease;
+}
+
+.bjr-shape.is-on { opacity: 1; transform: scale(1); filter: none; }
+.bjr-shape.is-on path { stroke-dashoffset: 0; fill-opacity: .18; }
+
+.bjr-route { position: absolute; left: 0; top: 0; pointer-events: none; }
+.bjr-route path { fill: none; stroke-linecap: round; }
+.bjr-route-base { stroke: var(--bjr-dash); stroke-width: 1.5; stroke-dasharray: 2 7; }
+.bjr-route-line {
+    stroke: var(--bjr-route);
+    stroke-opacity: .75;
+    stroke-width: 1.6;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+.bjr-traveler {
+    position: absolute;
+    left: 0; top: 0;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+    offset-path: path("M270 500 C340 455 400 565 480 545 C540 530 565 445 600 370 C650 290 800 230 930 210");
+    offset-rotate: 0deg;
+    offset-distance: 0%;
+}
+
+.bjr-dot, .bjr-halo {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--bjr-accent);
+}
+
+.bjr-dot { box-shadow: 0 0 18px 4px color-mix(in srgb, var(--bjr-accent) 45%, transparent); }
+.bjr-halo { animation: bjr-halo 1.6s ease-in-out infinite; }
+
+.bt-journey.is-moving .bjr-route-line,
+.bt-journey.is-moving .bjr-traveler {
+    transition:
+        stroke-dashoffset var(--bjr-travel, 2300ms) cubic-bezier(.65,0,.35,1),
+        offset-distance var(--bjr-travel, 2300ms) cubic-bezier(.65,0,.35,1),
+        opacity .6s ease;
+}
+
+.bt-journey.is-fading .bjr-route-line,
+.bt-journey.is-fading .bjr-traveler {
+    opacity: 0;
+    transition: opacity .6s ease;
+}
+
+.bjr-stop {
+    position: absolute;
+    width: 80px;
+    height: 60px;
+    opacity: .38;
+    transition: opacity .6s ease;
+}
+
+.bjr-stop.is-visited,
+.bjr-stop.is-active { opacity: 1; }
+
+.bjr-stop button {
+    position: relative;
+    width: 80px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    color: inherit;
+}
+
+.bjr-stop button:focus-visible,
+.bjr-toggle:focus-visible {
+    outline: 2px solid var(--bjr-accent);
+    outline-offset: 6px;
+    border-radius: 10px;
+}
+
+.bjr-lift { display: block; transition: transform .7s cubic-bezier(.2,.9,.25,1.2); }
+.bjr-stop.is-active .bjr-lift { transform: translateY(-8px) scale(1.12); }
+
+.bjr-flag {
+    display: block;
+    font-size: 54px;
+    line-height: 1;
+    filter: drop-shadow(0 10px 14px rgba(0,0,0,.35));
+    user-select: none;
+    transform-origin: 10% 50%;
+    animation: bjr-wave 4.6s ease-in-out infinite;
+}
+
+.bjr-ripple {
+    position: absolute;
+    left: 4px;
+    top: -6px;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 1.5px solid var(--bjr-accent);
+    pointer-events: none;
+    opacity: 0;
+}
+
+.bjr-stop.is-active .bjr-ripple { animation: bjr-ripple 1.8s cubic-bezier(.2,.6,.3,1) infinite; }
+
+.bjr-label {
+    position: absolute;
+    left: 50%;
+    top: 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    pointer-events: none;
+    white-space: nowrap;
+    font-family: var(--font-body);
+    font-size: 17px;
+    font-weight: 500;
+    opacity: 0;
+    transform: translate(-50%, 8px);
+    transition: opacity .5s ease, transform .6s cubic-bezier(.2,.8,.2,1);
+}
+
+.bjr-label b {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    color: var(--bjr-accent);
+}
+
+.bjr-stop.is-active .bjr-label { opacity: 1; transform: translate(-50%, 0); }
+
+.bjr-toggle {
+    position: absolute;
+    right: 24px;
+    bottom: 20px;
+    width: 44px;
+    height: 44px;
+    border-radius: 22px;
+    border: 1px solid var(--bjr-ctrl);
+    background: transparent;
+    color: var(--bjr-route);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.bjr-i-play { display: none; }
+.bt-journey.is-paused .bjr-i-play { display: block; }
+.bt-journey.is-paused .bjr-i-pause { display: none; }
+
+@keyframes bjr-wave {
+    0%, 100% { transform: rotate(-1.6deg) translateY(0); }
+    50%      { transform: rotate(1.4deg) translateY(-3px); }
+}
+
+@keyframes bjr-ripple {
+    0%   { transform: scale(.6); opacity: .55; }
+    100% { transform: scale(2.1); opacity: 0; }
+}
+
+@keyframes bjr-halo {
+    0%, 100% { transform: scale(1); opacity: .35; }
+    50%      { transform: scale(1.7); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bt-journey * { animation: none !important; transition-duration: 0s !important; }
 }
