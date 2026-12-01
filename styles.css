@@ -1167,15 +1167,16 @@ section { padding: var(--section-pad) 0; }
    Journey component (.bt-journey) — replaces the old .journey-map SVG
    ======================================================================== */
 .bt-journey {
-    --bjr-accent: var(--accent);
-    --bjr-shape: #8C8C8C;
-    --bjr-bg: var(--surface-2);
-    --bjr-grid: rgba(0, 0, 0, .06);
-    --bjr-text: var(--fg);
-    --bjr-route: var(--fg-muted);
-    --bjr-dash: rgba(0, 0, 0, .14);
-    --bjr-ctrl: rgba(0, 0, 0, .16);
-    --bjr-radius: var(--radius-md);
+    /* Light-mode color tokens (site default) */
+    --bjr-accent: var(--accent);       /* site green */
+    --bjr-shape: #8C8C8C;              /* country outlines */
+    --bjr-bg: #FAFAF8;                 /* card background */
+    --bjr-grid: rgba(0, 0, 0, .07);    /* dot grid */
+    --bjr-text: #1A1A1A;               /* labels */
+    --bjr-route: #5C5C5C;              /* solid route line */
+    --bjr-dash: rgba(0, 0, 0, .14);    /* dashed base route */
+    --bjr-ctrl: rgba(0, 0, 0, .16);    /* pause/play border */
+    --bjr-radius: var(--radius-md, 20px);
 
     position: relative;
     width: 100%;
@@ -1190,11 +1191,13 @@ section { padding: var(--section-pad) 0; }
     color: var(--bjr-text);
 }
 
-[data-theme="dark"] .bt-journey {
+html[data-theme="dark"] .bt-journey {
+    --bjr-bg: #141414;
     --bjr-grid: rgba(255, 255, 255, .06);
+    --bjr-text: #F2F0EB;
+    --bjr-route: #D9D4CA;
     --bjr-dash: rgba(255, 255, 255, .14);
     --bjr-ctrl: rgba(255, 255, 255, .14);
-    --bjr-shape: #8C8C8C;
 }
 
 .bjr-stage {
@@ -1212,16 +1215,18 @@ section { padding: var(--section-pad) 0; }
     overflow: visible;
     pointer-events: none;
     opacity: 0;
+    visibility: hidden;
     transform: scale(.92);
     filter: blur(6px);
     transform-origin: 50% 50%;
-    transition: opacity .7s ease, transform 1.1s cubic-bezier(.2,.8,.2,1), filter .7s ease;
+    /* visibility: hidden after opacity fades; visibility: visible instantly on show */
+    transition: opacity .7s ease, visibility 0s .7s, transform 1.1s cubic-bezier(.2,.8,.2,1), filter .7s ease;
 }
 
 .bjr-shape path {
-    fill: var(--bjr-shape);
+    fill: var(--bjr-shape, #8C8C8C);
     fill-opacity: 0;
-    stroke: var(--bjr-shape);
+    stroke: var(--bjr-shape, #8C8C8C);
     stroke-opacity: .6;
     stroke-width: 1.2;
     stroke-linejoin: round;
@@ -1230,7 +1235,7 @@ section { padding: var(--section-pad) 0; }
     transition: stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1), fill-opacity .8s ease;
 }
 
-.bjr-shape.is-on { opacity: 1; transform: scale(1); filter: none; }
+.bjr-shape.is-on { opacity: 1; visibility: visible; transform: scale(1); filter: none; transition-delay: 0s; }
 .bjr-shape.is-on path { stroke-dashoffset: 0; fill-opacity: .18; }
 
 .bjr-route { position: absolute; left: 0; top: 0; pointer-events: none; }
