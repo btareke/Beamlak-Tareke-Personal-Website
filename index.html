@@ -129,8 +129,6 @@
                             <path class="bjr-route-line" pathLength="1" d="M270 500 C340 455 400 565 480 545 C540 530 565 445 600 370 C650 290 800 230 930 210"/>
                         </svg>
 
-                        <div class="bjr-traveler" aria-hidden="true"><span class="bjr-halo"></span><span class="bjr-dot"></span></div>
-
                         <div class="bjr-stop" data-id="et" data-stage="0" style="left:230px;top:470px">
                             <span class="bjr-ripple"></span>
                             <button type="button" aria-label="Ethiopia, where it started"><span class="bjr-lift"><span class="bjr-flag" style="animation-delay:0s">🇪🇹</span></span></button>
@@ -152,6 +150,7 @@
                             <svg class="bjr-i-play" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 3.2v9.6L12.5 8z"/></svg>
                         </button>
                     </div>
+                    <div class="bjr-traveler" aria-hidden="true"><span class="bjr-halo"></span><span class="bjr-dot"></span></div>
                 </section>
             </div>
         </div>
@@ -289,6 +288,16 @@
         { p: 1,  at: null, ms: 800, fade: true }
       ];
 
+      // Shared path measurer for dot positioning (avoids offset-path, works all browsers)
+      var PATH_D = 'M270 500 C340 455 400 565 480 545 C540 530 565 445 600 370 C650 290 800 230 930 210';
+      var _svgMeas = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      var _pathMeas = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      _pathMeas.setAttribute('d', PATH_D);
+      _svgMeas.appendChild(_pathMeas);
+      _svgMeas.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none';
+      document.body.appendChild(_svgMeas);
+      var _pathLen = _pathMeas.getTotalLength();
+
       document.querySelectorAll('.bt-journey').forEach(function (root) {
         var stage = root.querySelector('.bjr-stage');
         var line = root.querySelector('.bjr-route-line');
@@ -296,19 +305,28 @@
         var stops = root.querySelectorAll('.bjr-stop');
         var shapes = root.querySelectorAll('.bjr-shape');
         var toggle = root.querySelector('.bjr-toggle');
+        var DOT_R = 10; // half of 20px dot size
         var i = 0, timer = null, hovered = null, playing = true, visible = false;
         root.style.setProperty('--bjr-travel', Math.round(2300 / SPEED) + 'ms');
 
-        function fit() { stage.style.transform = 'scale(' + root.clientWidth / 1200 + ')'; }
-        if ('ResizeObserver' in window) new ResizeObserver(fit).observe(root); else window.addEventListener('resize', fit);
+        function getScale() { return root.clientWidth / 1200; }
+        function fit() { stage.style.transform = 'scale(' + getScale() + ')'; }
+        if ('ResizeObserver' in window) new ResizeObserver(function() { fit(); moveDot(STAGES[i].p); }).observe(root);
+        else window.addEventListener('resize', function() { fit(); moveDot(STAGES[i].p); });
         fit();
+
+        function moveDot(fraction) {
+          var pt = _pathMeas.getPointAtLength(fraction * _pathLen);
+          var s = getScale();
+          dot.style.transform = 'translate(' + (pt.x * s - DOT_R) + 'px,' + (pt.y * s - DOT_R) + 'px)';
+        }
 
         function render() {
           var s = STAGES[i];
           var focus = hovered || s.at;
           var visited = { et: true, mz: i >= 2, ca: i >= 4 };
           line.style.strokeDashoffset = 1 - s.p;
-          dot.style.offsetDistance = (s.p * 100) + '%';
+          moveDot(s.p);
           root.classList.toggle('is-fading', !!s.fade);
           stops.forEach(function (el) {
             var id = el.dataset.id;
