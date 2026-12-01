@@ -1252,11 +1252,13 @@ html[data-theme="dark"] .bt-journey {
 .bjr-traveler {
     position: absolute;
     left: 0; top: 0;
-    width: 20px;
-    height: 20px;
+    width: 36px;
+    height: 36px;
     pointer-events: none;
-    transform: translate(0, 0);
-    z-index: 1;
+    offset-path: path("M270 500 C340 455 400 565 480 545 C540 530 565 445 600 370 C650 290 800 230 930 210");
+    offset-rotate: 0deg;
+    offset-distance: 0%;
+    offset-anchor: 50% 50%;
 }
 
 .bjr-dot, .bjr-halo {
@@ -1266,7 +1268,7 @@ html[data-theme="dark"] .bt-journey {
     background: var(--bjr-accent);
 }
 
-.bjr-dot { box-shadow: 0 0 18px 4px color-mix(in srgb, var(--bjr-accent) 45%, transparent); }
+.bjr-dot { box-shadow: 0 0 36px 8px color-mix(in srgb, var(--bjr-accent) 45%, transparent); }
 .bjr-halo { animation: bjr-halo 1.6s ease-in-out infinite; }
 
 .bt-journey.is-moving .bjr-route-line,
