@@ -1275,7 +1275,7 @@ html[data-theme="dark"] .bt-journey {
 .bt-journey.is-moving .bjr-traveler {
     transition:
         stroke-dashoffset var(--bjr-travel, 2300ms) cubic-bezier(.65,0,.35,1),
-        offset-distance var(--bjr-travel, 2300ms) cubic-bezier(.65,0,.35,1),
+        transform var(--bjr-travel, 2300ms) cubic-bezier(.65,0,.35,1),
         opacity .6s ease;
 }
 
